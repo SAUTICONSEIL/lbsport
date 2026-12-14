@@ -45,3 +45,15 @@
   q.addEventListener('input',run);
   run();
 })();
+(function(){
+  var btns=document.querySelectorAll('[data-t]');
+  if(!btns.length)return;
+  var last=null;
+  function close(d){d.close()}
+  btns.forEach(function(b){b.addEventListener('click',function(){var d=document.getElementById(b.dataset.t);if(!d)return;last=b;d.showModal();document.body.classList.add('dlg-open');d.scrollTop=0;d.querySelector('.tdlg-txt').scrollTop=0;d.querySelector('.tdlg-x').focus({preventScroll:true})})});
+  document.querySelectorAll('.tdlg').forEach(function(d){
+    d.querySelector('.tdlg-x').addEventListener('click',function(){close(d)});
+    d.addEventListener('click',function(e){if(e.target===d)close(d)});
+    d.addEventListener('close',function(){document.body.classList.remove('dlg-open');if(last)last.focus()});
+  });
+})();
